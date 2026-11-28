@@ -7,6 +7,7 @@ import { SiHuggingface } from "react-icons/si";
 import { Reveal } from "@/components/reveal";
 import { SectionLabel } from "@/components/section-label";
 import { ContactForm } from "@/components/contact-form";
+import { TypedText } from "@/components/typed-text";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -82,15 +83,20 @@ export default function ContactPage() {
           <SectionLabel>Contact</SectionLabel>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h1 className="display max-w-3xl text-4xl sm:text-5xl md:text-6xl">
-              Start a <span className="text-primary">conversation.</span>
+              <TypedText text="Start a " speed={38} startOnView={false} /><span className="text-primary"><TypedText text="conversation." speed={38} delay={250} startOnView={false} /></span>
             </h1>
             <span className="flex items-center gap-2.5 rounded-full border border-neutral-800 bg-neutral-950 px-4 py-2 text-xs text-neutral-400">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
               </span>
-              Available for new projects
+              <span className="node-word"><TypedText text="Available for new projects" speed={38} startOnView={false} showCursor={false} /></span>
             </span>
+          </div>
+          <div aria-hidden="true" className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.28em]">
+            <span className="node-word">IDEAS</span>
+            <span className="node-word">COLLAB</span>
+            <span className="node-word">CREATE</span>
           </div>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-body-muted">
             Tell me what you&rsquo;re building — a website, a mobile app or an
@@ -122,13 +128,11 @@ export default function ContactPage() {
 
           <Reveal variant="slide-right" delay={150}>
             <div className="glass-card flex h-full flex-col rounded-2xl p-6 sm:p-8">
-              <p className="mono-label text-primary">Direct lines</p>
+              <p className="mono-label text-primary"><TypedText text="Direct lines" speed={38} /></p>
               <h3 className="display mt-2 text-2xl uppercase tracking-tight text-white">
-                Prefer to reach me directly?
+                <TypedText text="Prefer to reach me directly?" speed={38} />
               </h3>
-              <p className="mt-3 text-sm text-neutral-500">
-                Pick whichever channel suits you best.
-              </p>
+              <TypedText as="p" className="mt-3 text-sm text-neutral-500" text="Pick whichever channel suits you best." speed={38} />
 
               <div className="mt-8 space-y-3">
                 {channels.map((channel) => {
@@ -142,10 +146,10 @@ export default function ContactPage() {
                       </span>
                       <span className="min-w-0">
                         <span className="block text-[10px] uppercase tracking-widest text-neutral-500">
-                          {channel.label}
+                          <TypedText text={channel.label} speed={38} showCursor={false} />
                         </span>
                         <span className="block truncate text-sm font-medium text-white">
-                          {channel.value}
+                          <TypedText text={channel.value} speed={38} showCursor={false} />
                         </span>
                       </span>
                       <FiArrowUpRight
@@ -180,14 +184,12 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="text-[10px] uppercase tracking-widest text-neutral-500">
-                      Based in
+                      <TypedText text="Based in" speed={38} />
                     </p>
                     <p className="mt-0.5 text-sm font-medium text-white">
-                      {site.location}
+                      <TypedText text={site.location} speed={38} />
                     </p>
-                    <p className="text-xs text-neutral-500">
-                      Working with clients worldwide.
-                    </p>
+                    <TypedText as="p" className="text-xs text-neutral-500" text="Working with clients worldwide." speed={38} />
                   </div>
                 </div>
               </div>
@@ -201,18 +203,16 @@ export default function ContactPage() {
           <div className="glass-card relative overflow-hidden rounded-2xl border-red-900/50 p-10 text-center sm:p-16">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(211,47,47,0.18),transparent_60%)]" />
             <div className="relative">
-              <p className="font-handwriting text-4xl text-primary">
-                Have a project in mind?
-              </p>
+              <TypedText as="p" className="font-handwriting text-4xl text-primary" text="Have a project in mind?" speed={38} />
               <h2 className="display mx-auto mt-3 max-w-3xl text-3xl uppercase tracking-tight text-white sm:text-5xl">
-                Let&rsquo;s build something great.
+                <TypedText text="Let?s build something great." speed={38} />
               </h2>
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <a
                   href={`mailto:${site.email}`}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-semibold text-on-primary transition hover:bg-accent-dark active:scale-95 sm:w-auto"
                 >
-                  Email me
+                  <TypedText text="Email me" speed={38} showCursor={false} />
                   <FiArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
@@ -225,7 +225,7 @@ export default function ContactPage() {
                     className="h-4 w-4 text-[#25D366]"
                     aria-hidden="true"
                   />
-                  WhatsApp me
+                  <TypedText text="WhatsApp me" speed={38} showCursor={false} />
                 </a>
               </div>
             </div>

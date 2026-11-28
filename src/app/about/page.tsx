@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { SectionLabel } from "@/components/section-label";
+import { TypedText } from "@/components/typed-text";
 import { site } from "@/lib/site";
 import { capabilities } from "@/lib/projects";
 
@@ -87,7 +88,7 @@ export default function AboutPage() {
           <div className="lg:col-span-2">
             <Reveal delay={100}>
               <h1 className="display max-w-4xl text-4xl sm:text-5xl md:text-6xl">
-                I build software that respects the person using it.
+                <TypedText text="I build software that respects the person using it." speed={38} startOnView={false} />
               </h1>
             </Reveal>
             <div className="mt-10 max-w-2xl">
@@ -101,11 +102,7 @@ export default function AboutPage() {
                 </p>
               </Reveal>
               <Reveal delay={340}>
-                <p className="mt-6 text-lg leading-relaxed text-body-muted">
-                  From food ordering platforms to mobile AI diagnostics, I
-                  care about the details most people never see: typed data,
-                  honest interfaces and systems that hold up under real use.
-                </p>
+                <TypedText as="p" className="mt-6 text-lg leading-relaxed text-body-muted" text="From food ordering platforms to mobile AI diagnostics, I care about the details most people never see: typed data, honest interfaces and systems that hold up under real use." speed={38} />
               </Reveal>
             </div>
           </div>
@@ -128,26 +125,18 @@ export default function AboutPage() {
         <Reveal variant="slide-left">
           <div className="glass-card flex flex-col justify-between gap-8 rounded-lg p-8 sm:max-w-md lg:max-w-sm">
             <div>
-              <p className="mono-label mb-4 text-body-muted">Profile</p>
+              <p className="mono-label mb-4 text-body-muted"><TypedText text="Profile" speed={38} /></p>
               <p className="text-sm leading-relaxed text-body-muted">
-                {site.fullName}
-                <br />
-                {site.title}
-                <br />
-                {site.location}
-                <br />
-                <a
-                  href={site.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-action-blue underline underline-offset-4 hover:text-focus-blue"
-                >
-                  {site.phone}
+                <TypedText text={site.fullName} speed={38} showCursor={false} /><br />
+                <TypedText text={site.title} speed={38} showCursor={false} /><br />
+                <TypedText text={site.location} speed={38} showCursor={false} /><br />
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-action-blue underline underline-offset-4 hover:text-focus-blue">
+                  <TypedText text={site.phone} speed={38} showCursor={false} />
                 </a>
               </p>
             </div>
             <div>
-              <p className="mono-label mb-4 text-body-muted">Links</p>
+              <p className="mono-label mb-4 text-body-muted"><TypedText text="Links" speed={38} /></p>
               <ul className="space-y-3 text-sm">
                 <li>
                   <a
@@ -176,7 +165,7 @@ export default function AboutPage() {
                     rel="noopener noreferrer"
                     className="text-action-blue underline underline-offset-4 hover:text-focus-blue"
                   >
-                    LinkedIn
+                    <TypedText text="LinkedIn" speed={38} showCursor={false} />
                   </a>
                 </li>
                 <li>
@@ -184,7 +173,7 @@ export default function AboutPage() {
                     href="/resume"
                     className="text-action-blue underline underline-offset-4 hover:text-focus-blue"
                   >
-                    Resume (CV)
+                    <TypedText text="Resume (CV)" speed={38} showCursor={false} />
                   </Link>
                 </li>
                 <li>
@@ -192,7 +181,7 @@ export default function AboutPage() {
                     href={`mailto:${site.email}`}
                     className="text-action-blue underline underline-offset-4 hover:text-focus-blue"
                   >
-                    Email
+                    <TypedText text="Email" speed={38} showCursor={false} />
                   </a>
                 </li>
               </ul>
@@ -205,15 +194,18 @@ export default function AboutPage() {
         <div className="container-site">
           <Reveal>
             <SectionLabel>Capabilities</SectionLabel>
+            <div aria-hidden="true" className="mb-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.28em]">
+              <span className="node-word">STRATEGY</span>
+              <span className="node-word">CRAFT</span>
+              <span className="node-word">IMPACT</span>
+            </div>
           </Reveal>
           <div className="grid gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-3">
             {capabilities.map((cap, i) => (
               <Reveal key={cap.title} variant="zoom" delay={i * 120} className="h-full">
                 <div className="flex h-full flex-col gap-3 bg-surface p-8 transition-transform duration-300 hover:-translate-y-1">
-                  <h3 className="text-2xl text-ink">{cap.title}</h3>
-                  <p className="flex-1 text-sm leading-relaxed text-body-muted">
-                    {cap.body}
-                  </p>
+                  <h3 className="text-2xl text-ink"><TypedText text={cap.title} speed={38} /></h3>
+                  <TypedText as="p" className="flex-1 text-sm leading-relaxed text-body-muted" text={cap.body} speed={38} />
                 </div>
               </Reveal>
             ))}
@@ -230,11 +222,11 @@ export default function AboutPage() {
             <Reveal key={item.role} variant="blur" delay={i * 100}>
               <div className="grid gap-2 border-b border-hairline py-8 md:grid-cols-12">
                 <div className="md:col-span-5">
-                  <h3 className="text-xl text-ink">{item.role}</h3>
-                  <p className="mt-1 text-sm text-body-muted">{item.org}</p>
+                  <h3 className="text-xl text-ink"><TypedText text={item.role} speed={38} /></h3>
+                  <p className="mt-1 text-sm text-body-muted"><TypedText text={item.org} speed={38} /></p>
                 </div>
                 <p className="max-w-xl text-sm leading-relaxed text-body-muted md:col-span-6">
-                  {item.body}
+                  <TypedText text={item.body} speed={38} />
                   {item.link && (
                     <a
                       href={item.link.href}
@@ -247,7 +239,7 @@ export default function AboutPage() {
                   )}
                 </p>
                 <p className="mono-label text-body-muted md:col-span-1 md:text-right">
-                  {item.period}
+                  <TypedText text={item.period} speed={38} />
                 </p>
               </div>
             </Reveal>
@@ -264,7 +256,7 @@ export default function AboutPage() {
             <Reveal key={item.level} variant="blur" delay={i * 100}>
               <div className="grid gap-2 border-b border-hairline py-8 md:grid-cols-12">
                 <div className="md:col-span-5">
-                  <h3 className="text-xl text-ink">{item.level}</h3>
+                  <h3 className="text-xl text-ink"><TypedText text={item.level} speed={38} /></h3>
                   {item.href ? (
                     <a
                       href={item.href}
@@ -272,15 +264,15 @@ export default function AboutPage() {
                       rel="noopener noreferrer"
                       className="mt-1 inline-block text-sm text-action-blue underline underline-offset-4 hover:text-focus-blue"
                     >
-                      {item.org}
+                      <TypedText text={item.org} speed={38} showCursor={false} />
                     </a>
                   ) : (
-                    <p className="mt-1 text-sm text-body-muted">{item.org}</p>
+                    <p className="mt-1 text-sm text-body-muted"><TypedText text={item.org} speed={38} /></p>
                   )}
                 </div>
                 {item.period && (
                   <p className="mono-label text-body-muted md:col-span-7 md:text-right">
-                    {item.period}
+                    <TypedText text={item.period} speed={38} />
                   </p>
                 )}
               </div>
@@ -292,13 +284,13 @@ export default function AboutPage() {
       <section className="container-site pb-24 text-center">
         <Reveal>
           <h2 className="display text-3xl sm:text-4xl">
-            Want to know more?
+            <TypedText text="Want to know more?" speed={38} />
           </h2>
           <Link
             href="/contact"
             className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-on-primary transition-colors hover:bg-accent-dark sm:w-auto"
           >
-            Contact me
+            <TypedText text="Contact me" speed={38} showCursor={false} />
           </Link>
         </Reveal>
       </section>

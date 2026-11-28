@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FiMail, FiGithub, FiMapPin, FiArrowRight, FiLinkedin, FiFileText } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { SiHuggingface } from "react-icons/si";
+import { TypedText } from "@/components/typed-text";
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -14,17 +15,13 @@ export function Footer() {
             <br />
             together <span className="text-primary">✦</span>
           </h3>
-          <p className="max-w-sm text-xs text-neutral-400">
-            I&rsquo;m currently open for new projects and collaborations.
-            Let&rsquo;s create something amazing that drives results.
-          </p>
+          <TypedText as="p" className="max-w-sm text-xs text-neutral-400" text="I?m currently open for new projects and collaborations. Let?s create something amazing that drives results." speed={38} />
           <div className="pt-2">
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full border border-primary px-4 py-2 text-xs text-primary transition hover:bg-primary hover:text-white active:scale-95"
             >
-              <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" /> AVAILABLE
-              FOR FREELANCE
+              <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" /> <TypedText text="AVAILABLE FOR FREELANCE" speed={38} />
             </Link>
           </div>
         </div>
@@ -37,7 +34,7 @@ export function Footer() {
             <span className="rounded-lg bg-neutral-900 p-2 text-neutral-400">
               <FiMail className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="break-all text-neutral-200">{site.email}</span>
+            <span className="break-all text-neutral-200"><TypedText text={site.email} speed={38} showCursor={false} /></span>
           </a>
           <a
             href={site.github}
@@ -48,7 +45,7 @@ export function Footer() {
             <span className="rounded-lg bg-neutral-900 p-2 text-neutral-400">
               <FiGithub className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="text-neutral-200">github.com/{site.githubHandle}</span>
+            <span className="text-neutral-200"><TypedText text={`github.com/${site.githubHandle}`} speed={38} showCursor={false} /></span>
           </a>
           <a
             href={site.huggingface}
@@ -59,9 +56,7 @@ export function Footer() {
             <span className="rounded-lg bg-neutral-900 p-2 text-[#FFD21E]">
               <SiHuggingface className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="text-neutral-200">
-              huggingface.co/{site.huggingfaceHandle}
-            </span>
+            <span className="text-neutral-200"><TypedText text={`huggingface.co/${site.huggingfaceHandle}`} speed={38} showCursor={false} /></span>
           </a>
           <Link
             href="/resume"
@@ -70,7 +65,7 @@ export function Footer() {
             <span className="rounded-lg bg-neutral-900 p-2 text-neutral-400">
               <FiFileText className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="text-neutral-200">Resume / CV (PDF)</span>
+            <span className="text-neutral-200"><TypedText text="Resume / CV (PDF)" speed={38} showCursor={false} /></span>
           </Link>
           <a
             href={site.linkedin}
@@ -81,7 +76,7 @@ export function Footer() {
             <span className="rounded-lg bg-neutral-900 p-2 text-neutral-400">
               <FiLinkedin className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="text-neutral-200">linkedin.com/in/marvin-muwereza</span>
+            <span className="text-neutral-200"><TypedText text="linkedin.com/in/marvin-muwereza" speed={38} showCursor={false} /></span>
           </a>
           <a
             href={site.whatsapp}
@@ -98,7 +93,7 @@ export function Footer() {
             <span className="rounded-lg bg-neutral-900 p-2 text-neutral-400">
               <FiMapPin className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="text-neutral-200">{site.location}</span>
+            <span className="text-neutral-200"><TypedText text={site.location} speed={38} showCursor={false} /></span>
           </div>
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { TypedText } from "@/components/typed-text";
+
 export function SectionLabel({
   children,
   light = false,
@@ -11,7 +13,7 @@ export function SectionLabel({
         light ? "text-white/60" : "text-body-muted"
       }`}
     >
-      {children}
+      {typeof children === "string" ? <TypedText text={children} speed={38} /> : children}
     </p>
   );
 }

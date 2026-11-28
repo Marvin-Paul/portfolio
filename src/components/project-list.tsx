@@ -7,6 +7,7 @@ import { SiHuggingface } from "react-icons/si";
 import { Reveal } from "@/components/reveal";
 import { SmartLink } from "@/components/smart-link";
 import { SkillChip, getSkill } from "@/components/skill-chip";
+import { TypedText } from "@/components/typed-text";
 import type { Project } from "@/lib/projects";
 
 const filters = ["All", "Featured", "Web", "Desktop", "CMS", "Learning", "Private"] as const;
@@ -120,7 +121,7 @@ function FeaturedCard({
             href={link.href}
             className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-on-primary transition hover:bg-accent-dark active:scale-95"
           >
-            {link.label === "GitHub" ? "View on GitHub" : link.label}
+            <TypedText text={link.label === "GitHub" ? "View on GitHub" : link.label} speed={38} showCursor={false} />
             <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </SmartLink>
         ))}
@@ -130,7 +131,7 @@ function FeaturedCard({
             className="inline-flex items-center gap-2 rounded-full border border-[#FFD21E]/40 px-5 py-2.5 text-xs font-semibold text-[#FFD21E] transition hover:border-[#FFD21E] hover:bg-[#FFD21E]/10 active:scale-95"
           >
             <SiHuggingface className="h-3.5 w-3.5" aria-hidden="true" />
-            Hugging Face
+            <TypedText text="Hugging Face" speed={38} showCursor={false} />
           </SmartLink>
         )}
         {project.hf && project.hfPublic === false && (
@@ -179,20 +180,18 @@ function CompactCard({ project, delay = 0 }: { project: Project; delay?: number 
                   href={project.links[0].href}
                   className="hover:underline underline-offset-4"
                 >
-                  {project.title}
+                  <TypedText text={project.title} speed={38} />
                 </SmartLink>
               ) : (
-                project.title
+                <TypedText text={project.title} speed={38} />
               )}
             </h3>
             <span className="mono-label shrink-0 pt-1 text-neutral-500">
-              {project.year}
+              <TypedText text={project.year} speed={38} />
             </span>
           </div>
-          <p className="mono-label mt-2 text-primary">{project.category}</p>
-          <p className="mt-3 flex-1 text-xs leading-relaxed text-neutral-400 [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden">
-            {project.description}
-          </p>
+          <p className="mono-label mt-2 text-primary"><TypedText text={project.category} speed={38} /></p>
+          <TypedText as="p" className="mt-3 flex-1 text-xs leading-relaxed text-neutral-400 [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden" text={project.description} speed={38} />
           <div className="mt-4 flex flex-wrap gap-2">
             {project.tags.slice(0, 3).map((tag) => {
               const skill = getSkill(tag);
@@ -215,7 +214,7 @@ function CompactCard({ project, delay = 0 }: { project: Project; delay?: number 
                 href={link.href}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-400 transition hover:text-white active:text-white"
               >
-                {link.label === "GitHub" ? "VIEW ON GITHUB" : "VISIT LIVE SITE"}
+                <TypedText text={link.label === "GitHub" ? "VIEW ON GITHUB" : "VISIT LIVE SITE"} speed={38} showCursor={false} />
                 <FiArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </SmartLink>
             ))}
@@ -225,7 +224,7 @@ function CompactCard({ project, delay = 0 }: { project: Project; delay?: number 
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FFD21E]/80 transition hover:text-[#FFD21E] active:text-[#FFD21E]"
               >
                 <SiHuggingface className="h-3.5 w-3.5" aria-hidden="true" />
-                HF SPACE
+                <TypedText text="HF SPACE" speed={38} showCursor={false} />
               </SmartLink>
             )}
             {project.links.length === 0 && (
@@ -266,13 +265,13 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                       : "border-hairline text-ink hover:border-primary/50"
                   }`}
                 >
-                  {f}
+                  <TypedText text={f} speed={38} showCursor={false} />
                 </button>
               );
             })}
           </div>
           <p className="mono-label text-body-muted">
-            {visible.length} {visible.length === 1 ? "project" : "projects"}
+            <TypedText text={`${visible.length} ${visible.length === 1 ? "project" : "projects"}`} speed={38} />
           </p>
         </div>
       </section>
@@ -281,7 +280,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
         {featured.length > 0 && (
           <div className="space-y-8">
             <Reveal>
-              <h2 className="mono-label text-body-muted">Featured work</h2>
+              <h2 className="mono-label text-body-muted"><TypedText text="Featured work" speed={38} /></h2>
             </Reveal>
             {featured.map((project, i) => (
               <FeaturedCard
@@ -298,7 +297,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
           <div className="space-y-8">
             <Reveal>
               <h2 className="mono-label text-body-muted">
-                {filter === "All" ? "More projects" : filter}
+                <TypedText text={filter === "All" ? "More projects" : filter} speed={38} />
               </h2>
             </Reveal>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

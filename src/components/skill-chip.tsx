@@ -155,6 +155,8 @@ export const skillGroups: { label: string; skills: SkillInfo[] }[] = [
   },
 ];
 
+import { TypedText } from "@/components/typed-text";
+
 export function SkillChip({ skill }: { skill: SkillInfo }) {
   const Icon = skill.icon;
   return (
@@ -163,7 +165,7 @@ export function SkillChip({ skill }: { skill: SkillInfo }) {
       style={{ borderColor: `${skill.color}55` }}
     >
       <Icon className="h-3.5 w-3.5" style={{ color: skill.color }} aria-hidden="true" />
-      {skill.name}
+      <TypedText text={skill.name} speed={38} startOnView />
     </span>
   );
 }

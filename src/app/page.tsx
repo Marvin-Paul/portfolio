@@ -5,6 +5,7 @@ import { SiHuggingface } from "react-icons/si";
 import { Reveal } from "@/components/reveal";
 import { SmartLink } from "@/components/smart-link";
 import { SkillChip, coreSkills } from "@/components/skill-chip";
+import { TypedText } from "@/components/typed-text";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
 
@@ -91,13 +92,19 @@ export default function Home() {
         <header className="glass-card relative overflow-hidden rounded-2xl p-6 sm:p-12">
           <div className="flex flex-col justify-between gap-4 text-xs uppercase tracking-widest text-neutral-400 sm:flex-row sm:items-center sm:gap-0 sm:pb-8">
             <div>
-              <p className="font-bold text-primary">SOFTWARE DEVELOPER</p>
-              <p>DIGITAL CREATOR</p>
+              <TypedText as="p" className="font-bold text-primary" text="SOFTWARE DEVELOPER" speed={38} startOnView={false} />
+              <TypedText as="p" text="DIGITAL CREATOR" speed={38} delay={400} startOnView={false} />
             </div>
             <div className="flex items-center gap-2">
-              <span>AVAILABLE FOR FREELANCE</span>
+              <TypedText text="AVAILABLE FOR FREELANCE" speed={38} startOnView={false} />
               <span className="text-primary">✦</span>
             </div>
+          </div>
+
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-20 hidden select-none justify-center gap-10 font-mono text-[11px] uppercase tracking-[0.35em] lg:flex">
+            <span className="node-word">BUILD</span>
+            <span className="node-word">DESIGN</span>
+            <span className="node-word">SHIP</span>
           </div>
 
           <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 select-none justify-center overflow-hidden lg:flex">
@@ -108,25 +115,17 @@ export default function Home() {
 
           <div className="relative grid min-h-[440px] grid-cols-1 items-end gap-8 md:grid-cols-2 lg:min-h-[480px] lg:grid-cols-12">
             <div className="space-y-4 md:col-span-1 lg:col-span-4">
-              <p className="font-handwriting text-3xl text-neutral-300">
-                Hello, I&rsquo;m
-              </p>
+              <TypedText as="p" className="font-handwriting text-3xl text-neutral-300" text="Hello, I?m" speed={38} startOnView={false} />
               <h2 className="font-display text-4xl font-bold uppercase leading-none tracking-tight text-white sm:text-5xl lg:text-7xl">
-                Muwereza
+                <TypedText text="Muwereza" speed={38} startOnView={false} />
                 <br />
-                <span className="text-white">Marvin Paul</span>
+                <span className="text-white"><TypedText text="Marvin Paul" speed={38} delay={350} startOnView={false} /></span>
               </h2>
-              <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-                Full-Stack Web, Mobile & AI Developer
-              </p>
-              <p className="max-w-xs text-xs leading-relaxed text-neutral-400">
-                I design and build stylish, user-focused digital products that
-                combine creativity with strategy. Passionate about clean design,
-                smooth interactions and details that make a difference.
-              </p>
+              <TypedText as="p" className="text-xs font-semibold uppercase tracking-widest text-primary" text="Full-Stack Web, Mobile & AI Developer" speed={38} delay={700} startOnView={false} />
+              <TypedText as="p" className="max-w-xs text-xs leading-relaxed text-neutral-400" text="I design and build stylish, user-focused digital products that combine creativity with strategy. Passionate about clean design, smooth interactions and details that make a difference." speed={38} delay={900} startOnView={false} />
               <div className="flex items-center gap-2 pt-2 text-xs text-neutral-400">
                 <FiGlobe className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>AVAILABLE WORLDWIDE</span>
+                <TypedText text="AVAILABLE WORLDWIDE" speed={38} startOnView={false} />
               </div>
             </div>
 
@@ -192,13 +191,13 @@ export default function Home() {
         <Reveal>
           <div className="flex items-center justify-between border-b border-neutral-800 pb-4">
             <h3 className="font-display text-xl uppercase tracking-wider text-white">
-              Selected Projects
+              <TypedText text="Selected Projects" speed={38} />
             </h3>
             <Link
               href="/projects"
               className="flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white"
             >
-              VIEW ALL PROJECTS
+              <TypedText text="VIEW ALL PROJECTS" speed={38} showCursor={false} />
               <FiArrowRight className="h-3 w-3" aria-hidden="true" />
             </Link>
           </div>
@@ -284,15 +283,11 @@ export default function Home() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#FFD21E]/10 blur-3xl" />
           <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <p className="mono-label text-[#FFD21E]">Hugging Face</p>
+              <p className="mono-label text-[#FFD21E]"><TypedText text="Hugging Face" speed={38} /></p>
               <h3 className="mt-2 font-display text-xl uppercase tracking-wider text-white">
-                Every repository, mirrored as a Space
+                <TypedText text="Every repository, mirrored as a Space" speed={38} />
               </h3>
-              <p className="mt-3 text-xs leading-relaxed text-neutral-400">
-                All {projects.filter((p) => p.hf && p.hfPublic !== false).length}{" "}
-                public projects are also published as Hugging Face Spaces, so the
-                source can be browsed, cloned and reused straight from the Hub.
-              </p>
+              <TypedText as="p" className="mt-3 text-xs leading-relaxed text-neutral-400" text={`All ${projects.filter((p) => p.hf && p.hfPublic !== false).length} public projects are also published as Hugging Face Spaces, so the source can be browsed, cloned and reused straight from the Hub.`} speed={8} />
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <a
@@ -321,7 +316,7 @@ export default function Home() {
         <section className="glass-card grid gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h3 className="border-b border-neutral-800 pb-3 font-display text-xl uppercase tracking-wider text-white">
-              Experience
+              <TypedText text="Experience" speed={38} />
             </h3>
             <div className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {experience.map((item) => (
@@ -347,13 +342,13 @@ export default function Home() {
           <div className="lg:col-span-5 lg:border-l lg:border-neutral-800 lg:pl-8">
             <div className="flex items-baseline justify-between gap-4 border-b border-neutral-800 pb-3">
               <h3 className="font-display text-xl uppercase tracking-wider text-white">
-                Core stack
+                <TypedText text="Core stack" speed={38} />
               </h3>
               <Link
                 href="/resume"
                 className="flex shrink-0 items-center gap-1 text-xs text-neutral-400 hover:text-white"
               >
-                Full stack
+                <TypedText text="Full stack" speed={38} showCursor={false} />
                 <FiArrowRight className="h-3 w-3" aria-hidden="true" />
               </Link>
             </div>
@@ -375,10 +370,10 @@ export default function Home() {
         <section className="glass-card rounded-2xl p-6 sm:p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-800 pb-3">
             <h3 className="font-display text-xl uppercase tracking-wider text-white">
-              Work Process
+              <TypedText text="Work Process" speed={38} />
             </h3>
             <span className="text-[10px] uppercase tracking-widest text-neutral-500">
-              Five steps, no surprises
+              <span className="node-word"><TypedText text="Five steps, no surprises" speed={38} /></span>
             </span>
           </div>
           <ol className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
@@ -416,33 +411,28 @@ export default function Home() {
 
           <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
-              <p className="mono-label text-primary">A principle I build by</p>
+              <p className="mono-label text-primary"><TypedText text="A principle I build by" speed={38} /></p>
               <blockquote className="mt-4 font-display text-2xl font-semibold uppercase leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
-                &ldquo;Good design is not just how it looks, but{" "}
-                <span className="text-primary">how it works</span>.&rdquo;
+                <TypedText text="?Good design is not just how it looks, but how it works.?" speed={38} />
               </blockquote>
             </div>
 
             <div className="lg:col-span-4 lg:border-l lg:border-neutral-800 lg:pl-8">
-              <p className="font-handwriting text-4xl text-neutral-200">
-                Muwereza
-              </p>
-              <p className="mt-1 text-[10px] uppercase tracking-widest text-neutral-500">
-                Designer &amp; developer
-              </p>
+              <TypedText as="p" className="font-handwriting text-4xl text-neutral-200" text="Muwereza" speed={38} />
+              <TypedText as="p" className="mt-1 text-[10px] uppercase tracking-widest text-neutral-500" text="Designer & developer" speed={38} />
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   href="/contact"
                   className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-on-primary transition hover:bg-accent-dark active:scale-95"
                 >
-                  Start a project
+                  <TypedText text="Start a project" speed={38} showCursor={false} />
                   <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/about"
                   className="text-xs text-neutral-400 transition-colors hover:text-white active:text-white"
                 >
-                  More about me
+                  <TypedText text="More about me" speed={38} showCursor={false} />
                 </Link>
               </div>
             </div>

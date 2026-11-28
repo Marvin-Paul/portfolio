@@ -5,6 +5,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import { SiHuggingface } from "react-icons/si";
 import { ResumeActions } from "@/components/resume-actions";
 import { SectionLabel } from "@/components/section-label";
+import { TypedText } from "@/components/typed-text";
 import { SmartLink } from "@/components/smart-link";
 import { site } from "@/lib/site";
 import { projects } from "@/lib/projects";
@@ -105,6 +106,11 @@ export default function ResumePage() {
       <div className="no-print flex flex-wrap items-end justify-between gap-4">
         <div>
           <SectionLabel>Resume</SectionLabel>
+          <div aria-hidden="true" className="mb-3 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.28em]">
+            <span className="node-word">SKILLS</span>
+            <span className="node-word">WORK</span>
+            <span className="node-word">GROWTH</span>
+          </div>
           <h1 className="display text-4xl sm:text-5xl">Curriculum Vitae</h1>
         </div>
         <ResumeActions />
@@ -113,10 +119,10 @@ export default function ResumePage() {
       <div className="resume-doc mt-10 overflow-hidden rounded-lg border border-neutral-800 bg-white text-neutral-900 shadow-2xl">
         <div className="border-b-4 border-[#d32f2f] bg-neutral-50 px-8 py-10 sm:px-12">
           <p className="font-display text-4xl font-bold uppercase tracking-tight text-neutral-900 sm:text-5xl">
-            {site.fullName}
+            <TypedText text={site.fullName} speed={38} />
           </p>
           <p className="mt-1 text-sm font-semibold uppercase tracking-[0.22em] text-[#d32f2f]">
-            {site.title}
+            <TypedText text={site.title} speed={38} />
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-neutral-600">
             <span className="inline-flex items-center gap-1.5">
