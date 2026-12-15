@@ -3,8 +3,6 @@ import { Caveat, Oswald, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ScrollProgress } from "@/components/scroll-progress";
-import { CursorConstellation } from "@/components/cursor-constellation";
-import { constellationWords } from "@/lib/constellation-words";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -66,7 +64,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="absolute right-[-12%] top-[28%] h-[420px] w-[420px] rounded-full bg-red-700/10 blur-[130px]" />
           <div className="absolute bottom-[-24%] left-[30%] h-[560px] w-[560px] rounded-full bg-primary/10 blur-[150px]" />
         </div>
-        <CursorConstellation selector=".node-word" maxDistance={450} words={constellationWords} wordCount={36} />
         <ScrollProgress />
         <Header />
         <main className="relative z-10 flex-1">{children}</main>

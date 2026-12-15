@@ -46,9 +46,14 @@ const experience: {
   link?: { label: string; href: string };
 }[] = [
   {
+    role: "Software Developer",
+    org: "Mariz Outsourcing Agency",
+    period: "2024 – Present",
+  },
+  {
     role: "Data Analysis Intern",
     org: "Codveda Technologies",
-    period: "2026 — Present",
+    period: "2026 – Present",
     link: { label: "codveda.com", href: "https://www.codveda.com" },
   },
   {
@@ -123,6 +128,16 @@ export default function Home() {
               </h2>
               <TypedText as="p" className="text-xs font-semibold uppercase tracking-widest text-primary" text="Full-Stack Web, Mobile & AI Developer" speed={38} delay={700} startOnView={false} />
               <TypedText as="p" className="max-w-xs text-xs leading-relaxed text-neutral-400" text="I design and build stylish, user-focused digital products that combine creativity with strategy. Passionate about clean design, smooth interactions and details that make a difference." speed={38} delay={900} startOnView={false} />
+              <div className="grid max-w-xs gap-2 text-xs">
+                <div className="flex items-center justify-between gap-4 border-b border-neutral-800 pb-2">
+                  <span className="font-semibold uppercase tracking-wider text-neutral-500">Religion</span>
+                  <TypedText text="Catholic" speed={38} startOnView={false} />
+                </div>
+                <div className="flex items-center justify-between gap-4 border-b border-neutral-800 pb-2">
+                  <span className="font-semibold uppercase tracking-wider text-neutral-500">Date of birth</span>
+                  <TypedText text="5 September 2002" speed={38} startOnView={false} />
+                </div>
+              </div>
               <div className="flex items-center gap-2 pt-2 text-xs text-neutral-400">
                 <FiGlobe className="h-3.5 w-3.5" aria-hidden="true" />
                 <TypedText text="AVAILABLE WORLDWIDE" speed={38} startOnView={false} />

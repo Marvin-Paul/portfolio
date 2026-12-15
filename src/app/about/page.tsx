@@ -20,9 +20,15 @@ const experience: {
   link?: { label: string; href: string };
 }[] = [
   {
+    role: "Software Developer",
+    org: "Mariz Outsourcing Agency",
+    period: "2024 – Present",
+    body: "Building and maintaining software solutions for clients, delivering web and application features from requirements through deployment.",
+  },
+  {
     role: "Data Analysis Intern",
     org: "Codveda Technologies",
-    period: "2026 — Present",
+    period: "2026 – Present",
     body: "Interning as a data analyst, exploring datasets for patterns and trends that inform strategy and decision-making.",
     link: { label: "codveda.com", href: "https://www.codveda.com" },
   },
@@ -60,9 +66,9 @@ const education: {
   href?: string;
 }[] = [
   {
-    level: "University",
+    level: "Bachelor's Degree in Information Technology",
     org: "Kampala International University",
-    period: "Current",
+    period: "2024",
     href: "https://kiu.ac.ug/",
   },
   {
@@ -107,14 +113,14 @@ export default function AboutPage() {
             </div>
           </div>
           <Reveal variant="slide-right" delay={200} className="lg:col-span-1">
-            <div className="glass-card overflow-hidden rounded-lg">
+            <div className="glass-card about-portrait-frame overflow-hidden rounded-lg">
               <Image
-                src="/images/portrait-with-tie.png"
+                src="/images/3dm-transparent.png"
                 alt={`${site.fullName}, ${site.title}`}
-                width={432}
-                height={432}
-                unoptimized
-                className="aspect-square w-full object-cover"
+                width={1254}
+                height={1205}
+                sizes="(min-width: 1024px) 33vw, 100vw"
+                className="about-portrait aspect-square w-full object-contain"
               />
             </div>
           </Reveal>
@@ -130,6 +136,14 @@ export default function AboutPage() {
                 <TypedText text={site.fullName} speed={38} showCursor={false} /><br />
                 <TypedText text={site.title} speed={38} showCursor={false} /><br />
                 <TypedText text={site.location} speed={38} showCursor={false} /><br />
+                <span className="mt-4 block border-t border-hairline pt-4">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Religion</span>
+                  <TypedText text="Catholic" speed={38} showCursor={false} />
+                </span>
+                <span className="mt-3 block">
+                  <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">Date of birth</span>
+                  <TypedText text="5 September 2002" speed={38} showCursor={false} />
+                </span>
                 <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="text-action-blue underline underline-offset-4 hover:text-focus-blue">
                   <TypedText text={site.phone} speed={38} showCursor={false} />
                 </a>

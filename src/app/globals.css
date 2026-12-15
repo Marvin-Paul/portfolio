@@ -2,26 +2,26 @@
 
 :root {
   --canvas: #0d0d0d;
-  --primary: #d32f2f;
-  --accent-dark: #8b0000;
-  --ink: #e5e5e5;
-  --surface: #0a0a0a;
-  --deep-green: #0a0a0a;
-  --dark-navy: #0a0a0a;
-  --soft-stone: #0a0a0a;
-  --pale-green: #d32f2f;
-  --pale-blue: #0a0a0a;
-  --hairline: #262626;
-  --border-light: #262626;
-  --card-border: #171717;
-  --muted: #a3a3a3;
-  --slate: #a3a3a3;
-  --body-muted: #a3a3a3;
-  --action-blue: #d32f2f;
-  --focus-blue: #ff5252;
-  --coral: #d32f2f;
-  --coral-soft: #d32f2f;
-  --form-focus: #d32f2f;
+  --primary: #e53935;
+  --accent-dark: #b71c1c;
+  --ink: #f5f5f5;
+  --surface: #141414;
+  --deep-green: #141414;
+  --dark-navy: #141414;
+  --soft-stone: #141414;
+  --pale-green: #e53935;
+  --pale-blue: #141414;
+  --hairline: #333333;
+  --border-light: #333333;
+  --card-border: #2a2a2a;
+  --muted: #e0e0e0;
+  --slate: #e0e0e0;
+  --body-muted: #e0e0e0;
+  --action-blue: #ff5252;
+  --focus-blue: #ff6b6b;
+  --coral: #e53935;
+  --coral-soft: #e53935;
+  --form-focus: #e53935;
   --on-primary: #ffffff;
   --on-dark: #ffffff;
   --error: #ff6b6b;
@@ -139,6 +139,34 @@ a {
   -webkit-backdrop-filter: blur(20px) saturate(1.4);
   backdrop-filter: blur(20px) saturate(1.4);
   border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+@keyframes about-portrait-slide {
+  0%,
+  100% {
+    transform: translateX(-10px);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+.about-portrait-frame {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(229, 57, 53, 0.14), transparent 58%),
+    rgba(13, 13, 13, 0.6);
+}
+
+.about-portrait {
+  animation: about-portrait-slide 6s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.about-portrait-frame:hover .about-portrait {
+  animation-play-state: paused;
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -290,6 +318,9 @@ a {
     -webkit-backdrop-filter: none;
   }
   .animate-fade-up {
+    animation: none;
+  }
+  .about-portrait {
     animation: none;
   }
 }
